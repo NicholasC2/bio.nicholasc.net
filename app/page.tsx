@@ -99,18 +99,17 @@ export default function Home() {
 				<Image className="logo" src={Logo} alt="" style={{
 					minHeight: 250
 				}} />
+			</div>
 
-				<div className="socials">
+			<div className="socials">
+				<div className="socials-row">
 					<SocialLink icon={FaGithub} href="https://github.com/NicholasC2" name="github" />
-					<div className="dot" />
 					<SocialLink icon={FaInstagram} href="https://instagram.com/nicholasc.died" name="instagram" />
-					<div className="dot" />
 					<SocialLink icon={FaDiscord} href="https://discordapp.com/users/nick.c_" name="discord" />
-					<div className="dot" />
+				</div>
+				<div className="socials-row">
 					<SocialLink icon={FaYoutube} href="https://youtube.com/@nicholasc404" name="youtube" />
-					<div className="dot" />
 					<SocialLink icon={FaSpotify} href="https://open.spotify.com/user/31myoemelk2vzmcth5qvg64hpslq" name="spotify" />
-					<div className="dot" />
 					<SocialLink icon={FaSoundcloud} href="https://soundcloud.com/deziner_cutzz" name="soundcloud" />
 				</div>
 			</div>
