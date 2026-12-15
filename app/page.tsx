@@ -16,73 +16,71 @@ export default function Home() {
 		const context = canvas.getContext("2d");
 		if (!context) return;
 
-		const fontSize = 16;
-		const dpr = window.devicePixelRatio || 1;
-
-		canvas.width = canvas.clientWidth * dpr;
-		canvas.height = canvas.clientHeight * dpr;
-
-		context.scale(dpr, dpr);
+		canvas.width = 256;
+		canvas.height = 256;
 
 		const width = canvas.clientWidth;
 		const height = canvas.clientHeight;
 
-		const ascii = `!@#$%^&*()_+-=[]{}|;:',.<>/?\\
-~\`"€
-§±×÷
-■□▪▫●○◆◇
-▲△▼▽◀▶◁▷
-←→↑↓↔↕↖↗↘↙
-∞≈≠≤≥
-∑∏√∫
-αβγδεζηθικλμνξοπρστυφχψω
-ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ`;
-
-		class Character {
+		class Star {
 			x: number;
 			y: number;
+			size: number;
+			rotation: number;
 
-			constructor(x: number) {
-				this.x = x;
-				this.y = Math.random() * -50;
+			constructor() {
+				this.x = Math.random() * 256;
+				this.y = Math.random() * 256;
+				this.size = Math.random() * 5;
+				this.rotation = Math.random() * Math.PI * 2;
 			}
 
 			update() {
-				this.y += 1;
+				this.size--;
+				this.rotation = Math.random() * Math.PI * 2;
 
-				if (this.y > height / fontSize || Math.random() > 0.98) {
-					this.y = 0;
+				if (this.size <= 0) {
+					this.x = Math.random() * 256;
+					this.y = Math.random() * 256;
+					this.size = Math.random() * 5;
 				}
 			}
 
 			draw() {
-				const char = ascii[Math.floor(Math.random() * ascii.length)];
+				context!.beginPath();
 
-				context!.fillStyle = "lime";
-				context!.fillText(char, this.x * fontSize, this.y * fontSize);
+				for (let i = 0; i < 10; i++) {
+					const angle = (Math.PI / 5) * i + this.rotation;
+					const r = i % 2 === 0 ? this.size : this.size / 2;
+
+					const x = this.x + Math.cos(angle) * r;
+					const y = this.y + Math.sin(angle) * r;
+
+					if (i === 0) context!.moveTo(x, y);
+					else context!.lineTo(x, y);
+				}
+
+				context!.closePath();
+				context!.fillStyle = `rgba(${Math.random() * 255}, 255, 255, ${Math.random()})`;
+				context!.fill();
 			}
 		}
 
-		const characters: Character[] = [];
+		const stars: Star[] = [];
 
 		function loop() {
-			context!.fillStyle = "rgba(0, 0, 0, 0.15)";
+			context!.fillStyle = "rgb(0, 0, 0)";
 			context!.fillRect(0, 0, width, height);
-			context!.font = `${fontSize}px monospace`;
 
-			const columns = Math.floor(width / fontSize);
+			const STAR_COUNT = 100;
 
-			while (characters.length < columns) {
-				characters.push(new Character(characters.length));
+			while (stars.length < STAR_COUNT) {
+				stars.push(new Star());
 			}
 
-			while (characters.length > columns) {
-				characters.pop();
-			}
-
-			for (const char of characters) {
-				char.update();
-				char.draw();
+			for (const star of stars) {
+				star.update();
+				star.draw();
 			}
 		}
 
@@ -98,14 +96,21 @@ export default function Home() {
 	return (
 		<>
 			<div className="bio">
-				<Image className="logo" src={Logo} alt="" />
+				<Image className="logo" src={Logo} alt="" style={{
+					minHeight: 250
+				}} />
 
 				<div className="socials">
 					<SocialLink icon={FaGithub} href="https://github.com/NicholasC2" name="github" />
+					<div className="dot" />
 					<SocialLink icon={FaInstagram} href="https://instagram.com/nicholasc.died" name="instagram" />
+					<div className="dot" />
 					<SocialLink icon={FaDiscord} href="https://discordapp.com/users/nick.c_" name="discord" />
+					<div className="dot" />
 					<SocialLink icon={FaYoutube} href="https://youtube.com/@nicholasc404" name="youtube" />
+					<div className="dot" />
 					<SocialLink icon={FaSpotify} href="https://open.spotify.com/user/31myoemelk2vzmcth5qvg64hpslq" name="spotify" />
+					<div className="dot" />
 					<SocialLink icon={FaSoundcloud} href="https://soundcloud.com/deziner_cutzz" name="soundcloud" />
 				</div>
 			</div>
