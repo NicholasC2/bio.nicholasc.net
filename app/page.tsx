@@ -95,11 +95,10 @@ export default function Home() {
 
 	return (
 		<>
-			<div className="bio">
-				<Image className="logo" src={Logo} alt="" style={{
-					minHeight: 250
-				}} />
-			</div>
+			<Image className="logo" src={Logo} alt="" style={{
+				maxWidth: "95%",
+				minWidth: "35%"
+			}} />
 
 			<div className="socials">
 				<div className="socials-row">

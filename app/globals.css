@@ -16,8 +16,8 @@ body {
 }
 
 .logo {
-  width: 100%;
-  height: auto;
+  margin: auto;
+  padding-bottom: 100px;
   filter: drop-shadow(0 0 4px rgba(0, 255, 0, 0.5));
 }
 
@@ -71,10 +71,4 @@ body {
 
   z-index: -1;
   pointer-events: none;
-}
-
-.bio {
-  margin: auto;
-  padding: 0 20px;
-  padding-bottom: 100px;
 }
